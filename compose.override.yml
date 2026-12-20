@@ -1,0 +1,15 @@
+services:
+  app:
+    secrets: !reset null
+    environment:
+      APP_DJANGO_DEBUG: "True"
+      APP_DB_PASSWORD: secret
+      APP_DJANGO_SECRET_KEY: secret
+
+  postgres:
+    secrets: !reset null
+    environment:
+      POSTGRES_PASSWORD: secret
+      APP_DB_PASSWORD: secret
+
+secrets: !reset {}
