@@ -69,6 +69,7 @@ def register(request: Request) -> Response:
         return Response(status=409)
     request.session.cycle_key()
     request.session["user_id"] = id
+    request.session["user_username"] = data.username
     return Response(status=201)
 
 
@@ -111,6 +112,7 @@ def login(request: Request) -> Response:
         return Response(status=400)
     request.session.cycle_key()
     request.session["user_id"] = id
+    request.session["user_username"] = data.username
     return Response(status=200)
 
 
@@ -119,3 +121,16 @@ def login(request: Request) -> Response:
 def logout(request: Request) -> Response:
     request.session.flush()
     return Response(status=204)
+
+
+class Profile(BaseModel):
+    username: str
+
+
+@extend_schema(request=None, responses={200: Profile, 204: None})
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def profile(request: Request) -> Response:
+    if not request.user.is_authenticated:
+        return Response(status=204)
+    return Response(Profile(username=request.user.username), status=200)

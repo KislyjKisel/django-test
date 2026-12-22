@@ -1,1 +1,31 @@
-Main page stub
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Django Test</title>
+  <script src="index.js" defer></script>
+</head>
+
+<body>
+  <p id="usernamePar"></p>
+  <div style="display: flex; gap: 16px;">
+    <form id="generateForm" style="flex: 1;">
+      <div>
+        <label for="generateFormRecordIdInput">ID:</label>
+        <input type="text" id="generateFormRecordIdInput" name="id" value="1" required>
+      </div>
+      <input id="generateFormSubmit" type="submit" value="Generate" />
+    </form>
+    <form id="getForm" style="flex: 1;">
+      <div>
+        <label for="getFormRecordIdInput">ID:</label>
+        <input type="text" id="getFormRecordIdInput" name="id" value="1" required>
+      </div>
+      <input id="getFormSubmit" type="submit" value="Get" />
+    </form>
+  </div>
+</body>
+
+</html>

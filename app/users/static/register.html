@@ -1,1 +1,28 @@
-Register page stub
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Django Test: Registration</title>
+  <script src="auth.js" defer></script>
+</head>
+
+<body>
+  <div>
+    <form id="registrationForm">
+      <div>
+        <label for="username">Username: </label>
+        <input type="text" name="username" id="username" required />
+      </div>
+      <div>
+        <label for="password">Password: </label>
+        <input type="password" name="password" id="password" required />
+      </div>
+      <input id="submitButton" type="submit" value="Register" />
+    </form>
+  </div>
+  <a href="/login">Go to login</a>
+</body>
+
+</html>
