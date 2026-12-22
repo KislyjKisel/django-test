@@ -2,14 +2,19 @@ server {
   listen 80;
   server_name ${NGINX_HOST};
 
-  location / {
-    root /usr/share/nginx/html;
-    index index.html;
-    try_files $uri $uri/ $uri.html @app;
+  root /usr/share/nginx/html;
+  index index.html;
+
+  if ($request_uri ~ ^/index(\.html)?$) {
+    return 301 $scheme://$http_host/;
   }
 
-  location ~ ^/(.*)\.html$ {
-    return 301 $scheme://$http_host/$1;
+  if ($request_uri ~ ^/(.*)\.html(\?.*)?$) {
+    return 301 $scheme://$http_host/$1$2;
+  }
+
+  location / {
+    try_files $uri $uri/ $uri.html @app;
   }
 
   location @app {
