@@ -116,6 +116,7 @@ REST_FRAMEWORK = {
     ],
     "EXCEPTION_HANDLER": "common.exceptions.pydantic_exception_handler",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "UNAUTHENTICATED_USER": "users.auth.AnonymousUser",
 }
 
 SPECTACULAR_SETTINGS = {
