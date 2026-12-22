@@ -1,13 +1,16 @@
 import os
-from collections.abc import Callable
 from pathlib import Path
 
 import django.core.exceptions
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+_collectstatic = os.environ.get("APP_COLLECTSTATIC") == "1"
 
-def _get_env[T](name, parse: Callable[[str], T]) -> T:
+
+def _get_env(name: str) -> str:
+    if _collectstatic:
+        return "collectstatic-dummy"
     value = os.environ.get(name)
     if value is None:
         filename = os.environ.get(f"{name}_FILE")
@@ -19,18 +22,13 @@ def _get_env[T](name, parse: Callable[[str], T]) -> T:
             raise django.core.exceptions.ImproperlyConfigured(
                 f"Could not read {name}_FILE at {filename}"
             ) from exc
-    try:
-        return parse(value)
-    except Exception as exc:
-        raise django.core.exceptions.ImproperlyConfigured(
-            f"Could not read {name}_FILE at {filename}"
-        ) from exc
+    return value
 
 
-SECRET_KEY = _get_env("APP_DJANGO_SECRET_KEY", str)
+SECRET_KEY = _get_env("APP_DJANGO_SECRET_KEY")
 assert SECRET_KEY is not None
 
-DEBUG = _get_env("APP_DJANGO_DEBUG", lambda s: s == "True")
+DEBUG = _get_env("APP_DJANGO_DEBUG") == "1"
 
 ALLOWED_HOSTS = []
 
@@ -69,16 +67,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": _get_env("APP_DB", str),
-        "USER": _get_env("APP_DB_USER", str),
-        "PASSWORD": _get_env("APP_DB_PASSWORD", str),
-        "HOST": _get_env("APP_DB_HOST", str),
-        "PORT": _get_env("APP_DB_PORT", str),
+if _collectstatic:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": _get_env("APP_DB"),
+            "USER": _get_env("APP_DB_USER"),
+            "PASSWORD": _get_env("APP_DB_PASSWORD"),
+            "HOST": _get_env("APP_DB_HOST"),
+            "PORT": _get_env("APP_DB_PORT"),
+        }
     }
-}
 
 AUTH_PASSWORD_VALIDATORS = [
     {
